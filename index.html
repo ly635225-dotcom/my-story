@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<title>ناشر القصص</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#7d0f22">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@800&family=Aref+Ruqaa:wght@700&family=IBM+Plex+Sans+Arabic:wght@400;600&family=Lalezar&family=Rakkas&family=Reem+Kufi:wght@700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0e0609;--card:#1c0d13;--up:#2a141c;--line:#48222e;--ink:#fdeeee;--dim:#cfa6ae;--red:#e5203a;--gold:#ffc83d;--dark:#24070d}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Alexandria,Tahoma,sans-serif;line-height:1.35;margin:0}h2{font-size:20px}h3{font-size:16px}p{margin:0}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+[hidden]{display:none!important}a{color:inherit;font-weight:600}
+svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.b{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;border-radius:14px;font-weight:600;font-size:17px;padding:0 16px}
+.go{color:var(--dark);background:linear-gradient(100deg,#e0992a,#ffe08a 32%,#ffc83d 55%,#ffdb74 80%,#d58c1c);box-shadow:inset 0 1px 0 #fff9,0 3px 0 #8f5a0c,0 12px 28px #ffb02a26}
+.go:active{transform:translateY(3px);box-shadow:inset 0 1px 0 #fff9}
+.alt{background:var(--up);box-shadow:inset 0 0 0 1px var(--line)}.b:disabled{opacity:.5;cursor:default}
+header{position:relative;overflow:hidden;background:radial-gradient(120% 130% at 80% -20%,#e5203a,#7d0f22 48%,#1f060c 100%);padding:20px 16px 74px}
+#em{position:absolute;inset:0;width:100%;height:100%}
+.w,main{max-width:980px;margin:auto;position:relative}
+.top{display:flex;align-items:center;gap:14px}.me{flex:1}.me h1{font-size:28px;line-height:1.2}.me bdi{font-size:16px;opacity:.9}
+#ring{position:relative;width:88px;height:88px;flex:none;border-radius:50%;padding:0}#ring img{position:absolute;inset:9px;width:70px;height:70px;border-radius:50%}#ring svg{position:absolute;inset:0;stroke-width:5}
+.ic{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#0005;flex:none}
+#sync.on svg{animation:r 1s linear infinite}@keyframes r{to{transform:rotate(-360deg)}}
+#stat{margin-top:14px;font-size:17px}
+main{padding:0 16px 130px;margin-top:-52px;display:grid;gap:16px}
+main>section{display:grid;gap:16px}
+.card{background:var(--card);border-radius:20px;padding:18px;box-shadow:inset 0 1px 0 #ffffff12,0 18px 40px #0008;display:grid;gap:14px}
+.err{background:#4a0d18;border-radius:16px;padding:13px 16px;box-shadow:inset 0 0 0 1px var(--red)}
+.f{display:grid;gap:6px;font-weight:600}.f input,.f select,#q{min-height:52px;border:1px solid var(--line);border-radius:12px;padding:0 14px;background:#120709;width:100%;font-size:17px;font-weight:400}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.next{grid-template-columns:minmax(0,132px) minmax(0,1fr);align-items:center;gap:18px;text-align:start;width:100%}
+canvas.v{display:block;width:100%;aspect-ratio:9/16;border-radius:18px;background:#000;box-shadow:0 14px 34px #000a}
+.big{font:800 26px/1.25 Alexandria,Tahoma,sans-serif;color:var(--gold)}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center}.nums div{background:var(--card);border-radius:16px;padding:12px 6px;font-size:14px;color:var(--dim)}.nums b{display:block;font:800 26px/1.3 Alexandria,Tahoma,sans-serif;color:var(--ink)}
+.line{display:grid;gap:2px}.li{display:grid;grid-template-columns:74px 48px minmax(0,1fr) 28px;gap:12px;align-items:center;padding:8px 0;text-align:start;width:100%}
+.li+.li{border-top:1px solid var(--up)}.li img{width:48px;height:60px;object-fit:cover;border-radius:10px;background:var(--up);display:block}.li time{font-weight:600;font-size:15px}.li b,.li small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.li small{color:var(--dim);font-size:14px}.li.done{opacity:.6}.li svg{color:var(--gold)}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:3px;margin:-3px}.chips button{flex:none;min-height:44px;padding:0 16px;border-radius:22px;background:var(--up);font-size:15px}.chips [aria-pressed=true]{background:var(--red);color:#fff;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:14px}
+.p{display:block;text-align:start;padding:0;background:var(--card);border-radius:18px;overflow:hidden;position:relative;box-shadow:0 10px 24px #0007}
+.p img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:var(--up)}
+.p span,.p em{display:block;padding:9px 12px 0;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.p em{font-style:normal;font-weight:400;font-size:14px;color:var(--dim);padding:0 12px 11px}
+.p.y{box-shadow:0 0 0 3px var(--gold),0 0 30px #ffc83d33}.p.s{box-shadow:0 0 0 4px var(--red)}
+.p i{position:absolute;top:10px;inset-inline-start:10px;width:32px;height:32px;border-radius:50%;background:var(--gold);color:var(--dark);display:grid;place-items:center}.p.s i{background:var(--red);color:#fff}
+.empty{text-align:center;padding:34px 22px;justify-items:center}
+nav{position:fixed;inset:auto 0 0;background:#160a0ff5;box-shadow:0 -1px 0 var(--line);z-index:3}
+nav div{max-width:620px;margin:auto;display:grid;grid-template-columns:repeat(5,1fr);padding:6px 4px max(8px,env(safe-area-inset-bottom))}
+nav button{display:grid;justify-items:center;gap:1px;padding:5px 0;font-size:13px;color:var(--dim)}nav svg{padding:4px 14px;width:54px;height:32px;border-radius:16px}
+nav [aria-current=true]{color:var(--ink);font-weight:600}nav [aria-current=true] svg{background:var(--red);color:#fff}
+.bar{position:fixed;inset:auto 12px 92px;max-width:600px;margin:auto;z-index:4;display:flex;gap:10px;background:var(--up);border-radius:18px;padding:10px;box-shadow:0 14px 40px #000c}
+dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:560px;max-height:94dvh;border-radius:26px 26px 0 0;background:var(--bg);color:var(--ink);overflow-y:auto}dialog::backdrop{background:#000b}
+@media(min-width:700px){dialog{margin:auto;border-radius:26px}}
+.sh{padding:16px 16px 28px;display:grid;gap:14px}.sh .top h2{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pv{position:sticky;top:0;z-index:1;background:inherit;padding:8px 0 12px;display:grid;justify-items:center}.pv canvas{width:190px}.sh .pv{background:var(--bg);margin-inline:-8px}
+.sw{display:flex;align-items:center;gap:12px;background:var(--up);border-radius:14px;padding:10px 14px;min-height:56px;font-weight:600;cursor:pointer}.sw span{flex:1}.sw small{display:block;font-weight:400;font-size:14px;color:var(--dim)}
+.sw input{appearance:none;width:52px;height:32px;border-radius:16px;background:#5b3440;margin:0;position:relative;flex:none;cursor:pointer}.sw input::after{content:"";position:absolute;top:4px;inset-inline-start:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.15s}.sw input:checked{background:var(--red)}.sw input:checked::after{inset-inline-start:24px}
+.ed{display:grid;gap:16px}.ed h3{margin-bottom:8px}
+.row{display:flex;gap:10px;overflow-x:auto;padding:5px;margin:-5px;scrollbar-width:none}
+.o{flex:none;min-width:76px;display:grid;justify-items:center;gap:4px;font-size:13px;padding:0}.o b{display:grid;place-items:center;width:76px;height:58px;border-radius:12px;background:var(--up);background-size:cover;font-size:21px;font-weight:400;overflow:hidden}
+.o.c{min-width:46px}.o.c b{width:46px;height:46px;border-radius:50%;box-shadow:inset 0 0 0 1px #fff4}.o.k b{width:84px;height:149px}.o[aria-pressed=true] b{outline:3px solid var(--gold);outline-offset:1px}
+.o input{width:46px;height:46px;opacity:0;cursor:pointer}
+input[type=range]{width:100%;height:44px;accent-color:var(--red);margin:0}
+.save{position:sticky;bottom:12px}#design .save{bottom:92px}
+.call{display:flex;align-items:center;gap:14px;background:var(--up);border-radius:14px;padding:12px 16px;min-height:60px;text-decoration:none;overflow-wrap:anywhere}.call svg{flex:none}.call small{display:block;font-weight:400;color:var(--dim)}
+.pick{border:2px dashed var(--line);border-radius:18px;min-height:150px;display:grid;place-items:center;align-content:center;gap:6px;text-align:center;cursor:pointer;padding:18px;font-weight:600}.pick small{font-weight:400;color:var(--dim)}.pick input{position:absolute;opacity:0;pointer-events:none}
+#toast{position:fixed;inset:auto 16px 104px;margin:auto;width:fit-content;max-width:calc(100% - 32px);background:#fff;color:var(--dark);font-weight:600;border-radius:14px;padding:12px 18px;z-index:9;box-shadow:0 10px 40px #000}
+@media(min-width:760px){.half{grid-template-columns:260px minmax(0,1fr);align-items:start}.half .pv{top:16px}.half .pv canvas{width:250px}.next{grid-template-columns:180px 1fr}#home{grid-template-columns:1fr 1fr;align-items:start}#home>.wide{grid-column:1/-1}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<header><canvas id="em" aria-hidden="true"></canvas><div class="w"><div class="top"><button id="ring" aria-label="قصص اليوم"><img alt="صورة بوليت" src="data:image/jpeg;base64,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"><svg viewBox="0 0 88 88" id="segs"></svg></button><div class="me"><h1>بوليت</h1><bdi dir="ltr">@pab_a</bdi></div><button id="sync" class="ic" aria-label="حدّث من إنستغرام" hidden><svg width="24" height="24" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5l2 2M20 4v5h-5M20 12a8 8 0 0 1-14 5l-2-2M4 20v-5h5"/></svg></button></div><p id="stat"></p></div></header>
+<main>
+<p class="err" id="err" hidden></p>
+<section id="home">
+<form class="card wide" id="login" hidden><h2>اربط إنستغرام للنشر التلقائي</h2><p>الصق مفتاح التطبيق الذي أنشأته في GitHub. يُحفظ على هذا الجهاز فقط. وقبل الربط تقدر تصمم قصة من أي صورة في «استوديو».</p>
+<label class="f">مفتاح التطبيق<input id="key" type="password" autocomplete="off" dir="ltr" placeholder="github_pat_"></label><button class="b go">اربط</button><button class="b alt" type="button" id="try" hidden>جرّب بمنشورات تجريبية</button></form>
+<div class="err wide" id="paused" hidden><b>النشر متوقف مؤقتاً.</b> لن تنزل أي قصة حتى تشغّله من «المزيد».</div>
+<div id="hb" class="wide" style="display:contents"></div>
+</section>
+<section id="posts" hidden><input id="q" type="search" placeholder="ابحث باسم الحساب أو السعر" aria-label="بحث"><div class="chips" id="chips"></div><div id="pg"></div></section>
+<section id="studio" hidden><div class="card half"><div class="pv"><canvas class="v" id="cv"></canvas></div><div class="ed"><div><h2>قصة من صورة</h2><p>تعمل بدون ربط وبدون إنترنت.</p></div>
+<label class="pick"><input type="file" id="cf" accept="image/*"><span id="cn">اختر صورة من جهازك</span><small>لقطة شاشة أو صورة الحساب</small></label>
+<label class="f">السعر<input id="cp" maxlength="40" placeholder="السعـ.ر ( 50 )"></label>
+<div class="two"><button class="b go" id="cs">شاركها</button><button class="b alt" id="cd">احفظها صورة</button></div><button class="b alt" id="cm">احفظها فيديو متحركاً</button><div class="ed" id="ce"></div></div></div></section>
+<section id="design" hidden><div class="card half"><div class="pv"><canvas class="v" id="dv"></canvas></div><div class="ed"><h2>التصميم العام لكل القصص</h2><div class="ed" id="de"></div></div></div></section>
+<section id="more" hidden><div class="card" id="setc"><h2>النشر</h2><label class="sw"><span>أوقف كل القصص مؤقتاً<small>للسفر أو الاستراحة، وجدولك يبقى محفوظاً</small></span><input type="checkbox" id="pa"></label>
+<label class="f">الساعة المعتادة للمنشور الجديد، بتوقيت بغداد<select id="hour"></select></label><p>النشر قد يتأخر عن الساعة المختارة. لا تختر وقتاً قريباً من منتصف الليل.</p><p>المنشور الذي تكتب في وصفه «مامتوفر» يختفي من هنا وحده، ولا ينزل مرة ثانية.</p><p>حساب إنستغرام المربوط: <bdi id="acc"></bdi></p><button class="b alt" id="out">افصل التطبيق عن هذا الجهاز</button></div>
+<div class="card" id="logc"><h2>سجل النشر</h2><div class="line" id="log"></div></div></section>
+<div id="help" hidden><!--CONTACT--></div>
+</main>
+<div class="bar" id="bar" hidden><button class="b go" id="bs"></button><button class="b alt" id="bx" style="width:auto">إلغاء</button></div>
+<nav id="nav"><div></div></nav>
+<dialog id="sheet"><div class="sh"><div class="top"><h2 id="st"></h2><button class="ic x" aria-label="إغلاق"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+<div class="pv" id="pv"><canvas class="v" id="sv"></canvas></div>
+<div class="card"><label class="sw"><span>كرّره قصة كل يوم</span><input type="checkbox" id="on"></label><div class="two" id="when"><label class="f">الساعة<select id="ph"></select></label><label class="f">لكم يوم<select id="pd"></select></label></div><p id="ps"></p></div>
+<button class="b go" id="go">انشره الآن مرة واحدة</button>
+<label class="sw"><span>اكتب السعر على القصة<small id="sp"></small></span><input type="checkbox" id="tx"></label>
+<label class="sw"><span>تصميم خاص بهذا المنشور</span><input type="checkbox" id="own"></label>
+<div class="ed" id="se"></div><button class="b alt" id="ss">احفظ القصة على جهازك</button>
+<a id="sl" target="_blank" rel="noopener">افتح المنشور في إنستغرام</a></div></dialog>
+<dialog id="bulk"><div class="sh"><div class="top"><h2 id="bt"></h2><button class="ic x" aria-label="إغلاق"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+<div class="two"><label class="f">أول قصة<select id="bh"></select></label><label class="f">لكم يوم<select id="bd"></select></label></div>
+<label class="f">الفاصل بين القصص<select id="bg"><option value="0">كلها في نفس الساعة</option><option value="1" selected>ساعة</option><option value="2">ساعتان</option><option value="3">3 ساعات</option></select></label><p id="bp"></p>
+<button class="b go" id="ba">احفظ الجدول</button><button class="b alt" id="bo">أوقف تكرارها</button></div></dialog>
+<div id="toast" role="status" hidden></div>
+<script>
+// ---------- the story picture: the same code draws the preview here and the real story ----------
+const W=1080,H=1920,LOOP=6;
+const FONTS={bold:['Alexandria',800,'سميك',1],wide:['Lalezar',400,'عريض',1.2],kufi:['Reem Kufi',700,'كوفي',1.12],ruqaa:['Aref Ruqaa',700,'رقعة',1.12],deco:['Rakkas',400,'مزخرف',1.25]};
+const PLATES={gold:['ذهب','#2b0f17'],silver:['فضة','#1c2026'],dark:['أسود وأبيض','#ffffff'],black:['أسود وأصفر','#ffd23f'],white:['أبيض','#2b0f17'],glass:['زجاج','#ffffff'],red:['أحمر','#ffffff'],none:['بدون لوحة','#ffffff']};
+const BACKS={blur:'من الصورة',fire:'نار',storm:'عاصفة',ice:'جليد',royal:'ملكي',carbon:'كربون',wood:'خشب',velvet:'مخمل',marble:'رخام',metal:'معدن',sunset:'غروب',night:'ليل',color:'لون'};
+const LAYOUTS={card:'بطاقة',frame:'إطار معدني',tilt:'مائلة',full:'ملء الشاشة'};
+const MOTIONS={none:'ثابتة',shine:'لمعان',fire:'جمر',storm:'برق',snow:'ثلج'};
+const LOOK={layout:'card',text:true,font:'bold',ink:'#2b0f17',size:1,plate:'gold',back:'blur',tint:'#7a1f2b',halo:'#ffffff',glow:0.35,badge:'',bcolor:'#e5203a',note:'',motion:'none'};
+const KITS={pirate:['قرصان',{layout:'frame',back:'wood',plate:'gold',ink:'#2b0f17',font:'deco',halo:'#ffc83d',glow:.35,motion:'shine'}],horror:['رعب',{layout:'tilt',back:'storm',plate:'red',ink:'#ffffff',font:'bold',halo:'#ff1f3d',glow:.9,motion:'storm'}],fire:['ناري',{layout:'card',back:'fire',plate:'black',ink:'#ffd23f',font:'wide',halo:'#ff5a1f',glow:.85,motion:'fire'}],royal:['ملكي',{layout:'frame',back:'royal',plate:'gold',ink:'#2b0f17',font:'ruqaa',halo:'#ffc83d',glow:.6,motion:'shine'}],ice:['جليدي',{layout:'card',back:'ice',plate:'silver',ink:'#12304a',font:'kufi',halo:'#9fe8ff',glow:.8,motion:'snow'}],black:['أسود فخم',{layout:'full',back:'carbon',plate:'dark',ink:'#ffffff',font:'bold',halo:'#ffffff',glow:0,motion:'none'}],neon:['نيون',{layout:'tilt',back:'night',plate:'none',ink:'#5ff2ff',font:'wide',halo:'#c04dff',glow:1,motion:'shine'}],velvet:['مخمل',{layout:'card',back:'velvet',plate:'gold',ink:'#2b0f17',font:'bold',halo:'#ffc83d',glow:.4,motion:'shine'}]};
+const fix=l=>{l={...LOOK,...l};const hex=(v,d)=>/^#[0-9a-f]{6}$/i.test(v)?v:d,num=(v,a,b,d)=>Number.isFinite(+v)?Math.min(b,Math.max(a,+v)):d,one=(o,v,d)=>Object.hasOwn(o,v)?v:d,str=(v,n)=>typeof v=='string'?v.replace(/\s+/g,' ').trim().slice(0,n):'';
+ return{layout:one(LAYOUTS,l.layout,'card'),text:!!l.text,font:one(FONTS,l.font,'bold'),ink:hex(l.ink,LOOK.ink),size:num(l.size,.6,1.4,1),plate:one(PLATES,l.plate,'gold'),back:one(BACKS,l.back,'blur'),tint:hex(l.tint,LOOK.tint),halo:hex(l.halo,LOOK.halo),glow:num(l.glow,0,1,.35),badge:str(l.badge,16),bcolor:hex(l.bcolor,LOOK.bcolor),note:str(l.note,44),motion:one(MOTIONS,l.motion,'none')}};
+const canvas=(w,h)=>{const c=document.createElement('canvas');c.width=Math.round(w);c.height=Math.round(h);return c};
+const rng=s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const lin=(c,x0,y0,x1,y1,...s)=>{const g=c.createLinearGradient(x0,y0,x1,y1);s.forEach(([p,k])=>g.addColorStop(p,k));return g};
+const rr=(c,x,y,w,h,r)=>{c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()};
+const size=im=>[im.naturalWidth||im.width,im.naturalHeight||im.height];
+const cover=(c,im,w,h)=>{const[iw,ih]=size(im),s=Math.max(w/iw,h/ih);c.imageSmoothingQuality='high';c.drawImage(im,(w-iw*s)/2,(h-ih*s)/2,iw*s,ih*s)};
+// q is the drawing scale: 1 for the real story, less for previews. Shadows ignore the canvas scale, so they take q too.
+const shade=(c,q,col,b,dy=0)=>{c.shadowColor=col;c.shadowBlur=b*q;c.shadowOffsetY=dy*q};
+const blobs=(c,r,n,cols,a,s0,s1,y0=0,y1=H)=>{for(let i=0;i<n;i++){const x=r()*W,y=y0+r()*(y1-y0),s=s0+r()*(s1-s0),g=c.createRadialGradient(x,y,0,x,y,s);g.addColorStop(0,cols[i%cols.length]+a);g.addColorStop(1,cols[i%cols.length]+'00');c.fillStyle=g;c.fillRect(x-s,y-s,s*2,s*2)}};
+const bolt=(c,q,r,x,y,len,w,col)=>{c.save();c.strokeStyle=col;c.lineJoin='round';shade(c,q,col,40);const go=(x,y,l,w)=>{c.lineWidth=w;c.beginPath();c.moveTo(x,y);const end=y+l;while(y<end){x+=(r()-.5)*110;y+=24+r()*50;c.lineTo(x,y);if(w>3&&r()<.16){c.stroke();go(x,y,l*.3,w*.45);c.lineWidth=w;c.beginPath();c.moveTo(x,y)}}c.stroke()};go(x,y,len,w);c.restore()};
+const made=new Map;
+function texture(kind,tint,q){
+ const id=`${kind}|${kind=='color'?tint:''}|${q}`;if(made.has(id)){const v=made.get(id);made.delete(id);made.set(id,v);return v}
+ const cv=canvas(W*q,H*q),c=cv.getContext('2d'),r=rng(11);c.scale(cv.width/W,cv.height/H);
+ if(kind=='wood'){
+  for(let p=0;p<5;p++){const x=p*216,l=24+r()*7;c.fillStyle=`hsl(${20+r()*6} 52% ${l}%)`;c.fillRect(x,0,216,H);
+   c.save();c.beginPath();c.rect(x,0,216,H);c.clip();
+   const k=x+108+r()*60-30,ky=r()*H;
+   for(let i=0;i<70;i++){const o=(i-35)*5+r()*4,a=.10+r()*.22;c.strokeStyle=i%3?`rgba(25,8,3,${a})`:`rgba(255,190,120,${a*.45})`;c.lineWidth=1+r()*2.5;c.beginPath();
+    for(let y=-20;y<=H+20;y+=40){const d=(y-ky)/170,b=Math.exp(-d*d)*34*Math.sign(o||1)*Math.exp(-Math.abs(o)/70);const X=k+o+b+Math.sin(y/210+p*2)*7;y<0?c.moveTo(X,y):c.lineTo(X,y)}c.stroke()}
+   c.restore();c.fillStyle=lin(c,x,0,x+216,0,[0,'rgba(0,0,0,.75)'],[.03,'rgba(255,210,160,.14)'],[.08,'transparent'],[.94,'transparent'],[1,'rgba(0,0,0,.6)']);c.fillRect(x,0,216,H)}
+ }else if(kind=='velvet'){
+  for(let x=0;x<W;x+=2){const f=Math.sin(x/47+Math.sin(x/130)*1.6),l=17+f*11+Math.max(0,f)**6*9;c.fillStyle=`hsl(350 78% ${l}%)`;c.fillRect(x,0,3,H)}
+  for(let i=0;i<26000*q;i++){c.fillStyle=r()<.5?'rgba(255,160,170,.06)':'rgba(20,0,5,.10)';c.fillRect(r()*W,r()*H,2,5)}
+ }else if(kind=='marble'){
+  c.fillStyle='#15171c';c.fillRect(0,0,W,H);blobs(c,r,40,['#788296'],'1a',200,600);
+  for(let v=0;v<34;v++){let x=r()*W*1.4-200,y=r()*H,a=.9+r()*.5,w=.6+r()**4*6;const gold=v%4==0;c.lineCap='round';
+   for(let i=0;i<90;i++){a+=(r()-.5)*.55;a=a*.97+1.1*.03;const nx=x+Math.cos(a)*16,ny=y+Math.sin(a)*16;c.strokeStyle=gold?`rgba(232,184,92,${.35+r()*.4})`:`rgba(225,232,245,${.12+r()*.3})`;c.lineWidth=w*(.4+r());c.beginPath();c.moveTo(x,y);c.lineTo(nx,ny);c.stroke();x=nx;y=ny}}
+ }else if(kind=='metal'){
+  c.fillStyle=lin(c,0,0,W,H,[0,'#3b4149'],[.3,'#8d959f'],[.5,'#4d545d'],[.75,'#9aa2ab'],[1,'#363b42']);c.fillRect(0,0,W,H);
+  for(let i=0;i<5200;i++){c.fillStyle=r()<.5?`rgba(255,255,255,${r()*.09})`:`rgba(0,0,0,${r()*.13})`;c.fillRect(r()*W-200,r()*H,200+r()*700,1)}
+ }else if(kind=='fire'){
+  c.fillStyle=lin(c,0,0,0,H,[0,'#0d0203'],[.45,'#3d0906'],[.8,'#b8300a'],[1,'#ff9a26']);c.fillRect(0,0,W,H);blobs(c,r,46,['#ff5a10','#ffb02a','#7a1204'],'40',120,420,H*.5,H*1.1);blobs(c,r,26,['#000000'],'55',150,420,0,H*.75);
+  for(let i=0;i<260;i++){const y=r()**.6*H;c.fillStyle=`rgba(255,${150+r()*90|0},60,${.25+r()*.75})`;c.beginPath();c.arc(r()*W,y,.8+r()*3.4,0,7);c.fill()}
+ }else if(kind=='storm'){
+  c.fillStyle=lin(c,0,0,0,H,[0,'#0b0618'],[.5,'#221038'],[1,'#07040f']);c.fillRect(0,0,W,H);blobs(c,r,60,['#6b3fa8','#2a1650','#9a5bd0'],'2e',160,460);blobs(c,r,30,['#000000'],'50',160,420);
+  bolt(c,q,r,190,-20,1100,7,'#cfa8ff');bolt(c,q,r,930,-20,760,5,'#b98cff');bolt(c,q,r,820,1050,900,6,'#cfa8ff')
+ }else if(kind=='ice'){
+  c.fillStyle=lin(c,0,0,W*.4,H,[0,'#04182c'],[.5,'#1f6d9e'],[1,'#bfe9f7']);c.fillRect(0,0,W,H);
+  for(let i=0;i<120;i++){const x=r()*W,y=r()*H,s=80+r()*340,a=r()*7;c.fillStyle=`rgba(${r()<.75?'235,250,255':'5,40,80'},${.03+r()*.11})`;c.beginPath();c.moveTo(x,y);c.lineTo(x+Math.cos(a)*s,y+Math.sin(a)*s);c.lineTo(x+Math.cos(a+.7)*s*.8,y+Math.sin(a+.7)*s*.8);c.fill()}
+  for(let i=0;i<26;i++){let x=r()*W,y=r()*H,a=r()*7;c.strokeStyle=`rgba(255,255,255,${.2+r()*.4})`;c.lineWidth=.8+r()*2.4;c.beginPath();c.moveTo(x,y);for(let k=0;k<9;k++){a+=(r()-.5)*1.1;x+=Math.cos(a)*50;y+=Math.sin(a)*50;c.lineTo(x,y)}c.stroke()}
+ }else if(kind=='royal'){
+  c.fillStyle=lin(c,0,0,W,H,[0,'#2c0d4a'],[.5,'#4a1673'],[1,'#1a0730']);c.fillRect(0,0,W,H);
+  for(let j=-1;j<15;j++)for(let i=-1;i<8;i++){const x=i*154+(j%2?77:0),y=j*138;c.strokeStyle='rgba(255,205,95,.30)';c.lineWidth=2.5;c.beginPath();c.moveTo(x,y-64);c.quadraticCurveTo(x+14,y-14,x+62,y);c.quadraticCurveTo(x+14,y+14,x,y+64);c.quadraticCurveTo(x-14,y+14,x-62,y);c.quadraticCurveTo(x-14,y-14,x,y-64);c.stroke();c.fillStyle='rgba(255,205,95,.36)';c.beginPath();c.arc(x,y,9,0,7);c.fill();c.beginPath();c.arc(x+77,y,4.5,0,7);c.fill()}
+ }else if(kind=='carbon'){
+  c.fillStyle='#0a0b0d';c.fillRect(0,0,W,H);const s=30;for(let y=0,j=0;y<H;y+=s,j++)for(let x=0,i=0;x<W;x+=s,i++){const o=(i+j)%2;c.fillStyle=o?lin(c,x,y,x+s,y,[0,'#14161a'],[.5,'#33373e'],[1,'#14161a']):lin(c,x,y,x,y+s,[0,'#0e1013'],[.5,'#23262b'],[1,'#0e1013']);c.fillRect(x+1,y+1,s-2,s-2)}
+  c.fillStyle=lin(c,0,0,W,H,[0,'rgba(255,255,255,.10)'],[.35,'transparent'],[.65,'transparent'],[1,'rgba(255,255,255,.07)']);c.fillRect(0,0,W,H)
+ }else if(kind=='sunset'){c.fillStyle=lin(c,0,0,0,H,[0,'#3a0f3f'],[.45,'#d63a4f'],[.8,'#ff9a3d'],[1,'#ffd23f']);c.fillRect(0,0,W,H)}
+ else if(kind=='night'){c.fillStyle=lin(c,0,0,0,H,[0,'#05060d'],[.6,'#122347'],[1,'#27507c']);c.fillRect(0,0,W,H);for(let i=0;i<260;i++){c.fillStyle=`rgba(255,255,255,${.2+r()*.8})`;c.beginPath();c.arc(r()*W,r()**1.5*H,.8+r()*2.2,0,7);c.fill()}}
+ else{c.fillStyle=tint;c.fillRect(0,0,W,H)}
+ const g=c.createRadialGradient(W/2,H/2,500,W/2,H/2,1250);g.addColorStop(0,'transparent');g.addColorStop(1,'rgba(0,0,0,.5)');c.fillStyle=g;c.fillRect(0,0,W,H);
+ if(q>.2){made.set(id,cv);if(made.size>3)made.delete(made.keys().next().value)}return cv}
+const METAL={gold:[[0,'#c98f22'],[.28,'#ffe28a'],[.5,'#e0a93a'],[.8,'#fbd267'],[1,'#b67c18']],silver:[[0,'#8b939d'],[.28,'#ffffff'],[.5,'#b9c0c8'],[.8,'#eef1f4'],[1,'#7d858f']],dark:[[0,'#050506'],[.28,'#4a4d54'],[.5,'#16171a'],[.8,'#34363b'],[1,'#050506']]};
+function plate(c,q,k,x,y,w,h){
+ const r=40;c.save();if(k!='glass')shade(c,q,'rgba(0,0,0,.6)',44,18);
+ c.fillStyle={gold:'#e0a93a',silver:'#b9c0c8',dark:'#0b0b0d',black:'#17090d',white:'#ffffff',red:'#c81e35',glass:'rgba(255,255,255,.18)'}[k];rr(c,x,y,w,h,r);c.fill();c.restore();
+ c.save();rr(c,x,y,w,h,r);c.clip();
+ if(k=='gold'||k=='silver'){c.fillStyle=lin(c,x,y,x+w,y+h*.6,...METAL[k]);c.fillRect(x,y,w,h);const z=rng(5);for(let i=0;i<700;i++){c.fillStyle=z()<.5?`rgba(255,255,255,${z()*.16})`:`rgba(70,35,0,${z()*.12})`;c.fillRect(x+z()*w-90,y+z()*h,90+z()*320,1)}}
+ c.fillStyle=lin(c,0,y,0,y+h,[0,'rgba(255,255,255,.5)'],[.05,'rgba(255,255,255,.08)'],[.6,'transparent'],[1,'rgba(0,0,0,.22)']);if(k!='white')c.fillRect(x,y,w,h);
+ c.restore();if(k=='glass'){c.strokeStyle='rgba(255,255,255,.55)';c.lineWidth=3;rr(c,x+1.5,y+1.5,w-3,h-3,r);c.stroke()}}
+const write=(c,txt,f,z,max)=>{let m;const set=()=>{c.font=`${f[1]} ${z}px "${f[0]}"`;c.direction='rtl';c.textAlign='center';c.textBaseline='alphabetic';m=c.measureText(txt)};set();while(m.width>max&&z>26){z-=2;set()}return{w:m.width,mid:(m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)/2}};
+/** Three still layers (background, halo, picture with text). A moving story only moves these and adds light. */
+function layers(im,price,look,q=1){
+ const l=fix(look),mk=()=>{const v=canvas(W*q,H*q),c=v.getContext('2d');c.scale(v.width/W,v.height/H);c.imageSmoothingQuality='high';return[v,c]},[bg,b]=mk(),[ha,g]=mk(),[fr,c]=mk(),[iw,ih]=size(im),full=l.layout=='full',tilt=l.layout=='tilt',frame=l.layout=='frame';
+ const show=l.text&&!!price,ph=show?Math.round(170*(l.size>1?1+(l.size-1)*.6:1)):0,gap=show?46:0,nh=l.note?74:0,maxw=frame?850:tilt?800:940,maxh=(show?1200:1280)-(frame?90:0)-(tilt?90:0)-nh;
+ if(full){cover(b,im,W,H);b.fillStyle=lin(b,0,0,0,H,[0,'rgba(0,0,0,.6)'],[.2,'transparent'],[.5,'transparent'],[.78,'rgba(0,0,0,.72)'],[1,'rgba(0,0,0,.92)']);b.fillRect(0,0,W,H)}
+ else if(l.back=='blur'){let a=canvas(14,25);cover(a.getContext('2d'),im,14,25);for(const[w,h]of[[54,96],[216,384]]){const n=canvas(w,h),k=n.getContext('2d');k.imageSmoothingQuality='high';k.drawImage(a,0,0,w,h);a=n}
+  b.drawImage(a,0,0,W,H);b.fillStyle='rgba(12,4,8,.52)';b.fillRect(0,0,W,H)}else b.drawImage(texture(l.back,l.tint,q),0,0,W,H);
+ const s=Math.min(maxw/iw,maxh/ih),w=Math.round(iw*s),h=Math.round(ih*s),x=(W-w)/2,y=Math.max(show?230:210,Math.round((H-h-gap-ph-nh)/2)-10),cx=W/2,cy=y+h/2,rad=frame?14:44,ang=tilt?-.055:0,turn=(k,a)=>{k.translate(cx,cy);k.rotate(a);k.translate(-cx,-cy)};
+ if(!full){
+  if(tilt){b.save();turn(b,.075);shade(b,q,'rgba(0,0,0,.6)',60,24);b.fillStyle=l.halo;b.globalAlpha=.55;rr(b,x,y,w,h,rad);b.fill();b.restore()}
+  g.save();turn(g,ang);if(l.glow>0){shade(g,q,l.halo,0);g.fillStyle=l.halo;const e=frame?34:0;for(const[k,n]of[[160,1+l.glow*3],[70,1+l.glow*2]]){g.shadowBlur=k*(.35+l.glow*.85)*q;for(let i=0;i<Math.round(n);i++){rr(g,x-e,y-e,w+e*2,h+e*2,44);g.fill()}}}g.restore();
+  c.save();turn(c,ang);c.save();shade(c,q,'rgba(0,0,0,.65)',70,30);c.fillStyle='#000';rr(c,x,y,w,h,rad);c.fill();c.restore();
+  if(frame){const m=METAL[l.plate=='silver'?'silver':['dark','black'].includes(l.plate)?'dark':'gold'],e=36;c.save();shade(c,q,'rgba(0,0,0,.7)',50,20);c.fillStyle=lin(c,x-e,y-e,x+w+e,y+h+e,...m,);rr(c,x-e,y-e,w+e*2,h+e*2,30);c.fill();c.restore();
+   c.lineWidth=3;c.strokeStyle='rgba(255,255,255,.6)';rr(c,x-e+3,y-e+3,w+e*2-6,h+e*2-6,27);c.stroke();c.strokeStyle='rgba(0,0,0,.5)';c.lineWidth=5;rr(c,x-6,y-6,w+12,h+12,16);c.stroke();
+   for(const[u,v]of[[x-18,y-18],[x+w+18,y-18],[x-18,y+h+18],[x+w+18,y+h+18]]){const n=c.createRadialGradient(u-5,v-6,1,u,v,15);n.addColorStop(0,'#fff');n.addColorStop(.35,m[1][1]);n.addColorStop(1,'#3a2205');c.fillStyle=n;c.beginPath();c.arc(u,v,13,0,7);c.fill()}
+  }else if(l.glow>0){c.fillStyle=l.halo;rr(c,x-5,y-5,w+10,h+10,rad+5);c.fill()}
+  c.save();rr(c,x,y,w,h,rad);c.clip();c.drawImage(im,x,y,w,h);c.restore();c.restore()}
+ const f=FONTS[l.font],py=full?H-420-nh-ph:y+h+gap+(frame?30:0)+(tilt?26:0);let box=null;
+ if(show){const z=92*f[3]*l.size,m=write(c,price,f,z,800),pw=Math.min(940,Math.max(520,m.w+140)),ty=py+ph/2+m.mid;box=[(W-pw)/2,py,pw,ph];
+  const font=c.font;c.save();if(l.plate!='none')plate(c,q,l.plate,...box);c.font=font;
+  if(l.plate=='none'){shade(c,q,l.ink,46);c.fillStyle=l.ink;c.fillText(price,W/2,ty);shade(c,q,'rgba(0,0,0,.85)',20,5)}
+  if(l.plate=='gold'||l.plate=='silver'){c.fillStyle='rgba(255,255,255,.55)';c.fillText(price,W/2,ty+3)}
+  c.fillStyle=l.ink;c.fillText(price,W/2,ty);c.restore()}
+ if(l.note){c.save();const m=write(c,l.note,f,46*f[3],920);shade(c,q,'rgba(0,0,0,.9)',18,4);c.fillStyle='#fff';c.fillText(l.note,W/2,(show?py+ph+20:py)+nh/2+m.mid);c.restore()}
+ if(l.badge){c.save();if(!full)turn(c,ang);const m=write(c,l.badge,FONTS.bold,56,560),bw=m.w+84,bx=full?W-bw-60:x+w-bw-24,by=full?250:y-46-(frame?30:0);shade(c,q,'rgba(0,0,0,.6)',30,12);c.fillStyle=l.bcolor;rr(c,bx,by,bw,100,50);c.fill();c.shadowColor='transparent';c.fillStyle=lin(c,0,by,0,by+100,[0,'rgba(255,255,255,.38)'],[.5,'transparent'],[1,'rgba(0,0,0,.2)']);rr(c,bx,by,bw,100,50);c.fill();c.fillStyle=parseInt(l.bcolor.slice(1,3),16)*.3+parseInt(l.bcolor.slice(3,5),16)*.59+parseInt(l.bcolor.slice(5),16)*.11>170?'#24070d':'#fff';c.fillText(l.badge,bx+bw/2,by+50+m.mid);c.restore()}
+ return{l,bg,ha,fr,box,pic:full?null:[x,y,w,h,rad],ang,cx,cy}}
+const DOTS=(()=>{const r=rng(77);return Array.from({length:90},()=>({x:r()*W,k:r()<.35?2:1,p:r(),s:.5+r(),a:r()*6.28}))})(),TAU=Math.PI*2;
+/** Draws one moment, t from 0 to 1. Every movement repeats exactly, so the story loops without a jump. */
+function compose(cv,L,t=0){
+ const c=cv.getContext('2d'),m=L.l.motion,wave=n=>.5-.5*Math.cos(TAU*(t*n)),sx=cv.width/W;c.setTransform(sx,0,0,sx,0,0);c.globalAlpha=1;c.globalCompositeOperation='source-over';
+ if(m=='none'){for(const v of[L.bg,L.ha,L.fr])c.drawImage(v,0,0,W,H);return}
+ const z=1.02+.05*wave(1);c.drawImage(L.bg,(W-W*z)/2,(H-H*z)/2,W*z,H*z);
+ const flash=m=='storm'?Math.max(...[.16,.2,.62,.66,.7].map((p,i)=>Math.max(0,1-Math.abs(t-p)/(i%2?.018:.03)))):0;
+ const dots=(from,to)=>{for(const d of DOTS.slice(from,to)){const u=(t*d.k+d.p)%1,fade=Math.min(1,u*6,(1-u)*4);if(m=='fire'){const y=H*1.04-u*H*1.1,X=d.x+Math.sin(TAU*(t*d.k+d.p)+d.a)*46,s=(2+7*d.s)*(1-u*.6);c.globalAlpha=fade*(.55+.45*Math.sin(TAU*t*6+d.a));c.fillStyle=u<.5?'#ffd27a':'#ff6a1f';c.beginPath();c.arc(X,y,s*2.4,0,7);c.save();c.globalAlpha*=.22;c.fill();c.restore();c.beginPath();c.arc(X,y,s,0,7);c.fill()}else{const y=-40+u*(H+80),X=d.x+Math.sin(TAU*(t+d.p)+d.a)*38;c.globalAlpha=.75*fade;c.fillStyle='#fff';c.beginPath();c.arc(X,y,2+6*d.s,0,7);c.fill()}}c.globalAlpha=1};
+ const parts=m=='fire'||m=='snow';if(parts)dots(0,55);
+ c.globalAlpha=m=='storm'?Math.min(1,.55+.25*wave(2)+flash*.5):m=='fire'?.72+.28*wave(3)*(.7+.3*wave(7)):.6+.4*wave(2);c.drawImage(L.ha,0,0,W,H);c.globalAlpha=1;
+ if(flash>.02){c.fillStyle=`rgba(214,190,255,${flash*.34})`;c.fillRect(0,0,W,H);const i=t<.4?1:2;c.globalAlpha=flash;bolt(c,sx,rng(i*31),i==1?230:860,-20,1500,9,'#efe2ff');c.globalAlpha=1}
+ c.drawImage(L.fr,0,0,W,H);
+ const sweep=(x,y,w,h,r,p,a)=>{if(p<=0||p>=1)return;c.save();rr(c,x,y,w,h,r);c.clip();const X=x-w*.5+p*w*2,k=w*.22;c.globalCompositeOperation='screen';c.fillStyle=lin(c,X-k,y,X+k,y+k*.9,[0,'rgba(255,255,255,0)'],[.5,`rgba(255,255,255,${a})`],[1,'rgba(255,255,255,0)']);c.fillRect(x,y,w,h);c.restore()};
+ if(L.pic){c.save();c.translate(L.cx,L.cy);c.rotate(L.ang);c.translate(-L.cx,-L.cy);sweep(...L.pic,(t-.08)/.34,.34);c.restore()}
+ if(L.box&&L.l.plate!='none')sweep(...L.box,40,(t-.4)/.26,.75);
+ if(parts)dots(55,90)}
+const loadFont=async(...k)=>(await Promise.all(k.map(n=>{const f=FONTS[n]||FONTS.bold;return document.fonts.load(`${f[1]} 90px "${f[0]}"`,'السعر 50')}))).every(a=>a.length);
+const loadImg=u=>new Promise((ok,no)=>{const i=new Image;i.onload=()=>ok(i);i.onerror=()=>no(Error('image'));if(/^https:\/\/raw/.test(u))i.crossOrigin='anonymous';i.src=u});
+function drawIcon(){const v=canvas(512,512),c=v.getContext('2d'),g=c.createRadialGradient(330,90,20,256,256,400);g.addColorStop(0,'#f0304a');g.addColorStop(.55,'#8d1025');g.addColorStop(1,'#28070e');c.fillStyle=g;c.fillRect(0,0,512,512);c.save();c.translate(256,256);c.rotate(-.12);c.lineWidth=30;c.strokeStyle=lin(c,-160,-160,160,160,...METAL.gold);shade(c,1,'#ffb02a',34);c.beginPath();c.arc(0,0,160,0,7);c.stroke();shade(c,1,'#000a',24,10);c.fillStyle='#fff';rr(c,-70,-104,140,208,24);c.fill();c.shadowColor='transparent';c.fillStyle='#24070d';rr(c,-52,-86,104,118,12);c.fill();c.fillStyle=lin(c,-52,46,52,86,...METAL.gold);rr(c,-52,46,104,38,14);c.fill();c.restore();return v}
+// The robot on GitHub calls these.
+const shot=(v,q)=>v.toDataURL('image/jpeg',q).split(',')[1];let clip=null;
+const BOTAPI={
+ async photo(u){const i=await loadImg(u),k=Math.min(1,1080/i.naturalWidth),a=canvas(i.naturalWidth*k,i.naturalHeight*k),b=canvas(400,500);cover(a.getContext('2d'),i,a.width,a.height);cover(b.getContext('2d'),i,400,500);return[shot(a,.9),shot(b,.82)]},
+ async story(u,price,look){const l=fix(look);if((price&&l.text||l.note||l.badge)&&!await loadFont(l.font,'bold'))throw Error('font did not load');clip={L:layers(await loadImg(u),price,l),v:canvas(W,H)};compose(clip.v,clip.L,.02);return shot(clip.v,.92)},
+ frame:t=>{compose(clip.v,clip.L,t);return shot(clip.v,.9)},
+ icon:()=>drawIcon().toDataURL('image/png').split(',')[1]};
+</script>
+<script>
+if(!window.BOT){
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`),DEMO=window.DEMO,APK=window.APK,PHONE=window.Phone;
+const seg=location.pathname.split('/')[1],owner=location.hostname.split('.')[0],calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
+let repo=DEMO?'':APK?store.get('story-repo')||'':`${owner}/${seg&&!seg.includes('.')?seg:location.hostname}`;
+let key=DEMO?'demo':store.get('story-key'),posts=[],info={},picks={hour:18,ids:[],now:[],looks:{},plans:{}},state={},tab='home',cur=null,busy=false,draft=null,own=null,dirty=false,many=null,filter='all';
+const svg=d=>`<svg width="22" height="22" viewBox="0 0 24 24"><path d="${d}"/></svg>`,TICK='M5 13l4 4L19 7',CLOCK='M12 7v5l3 3M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18';
+const ICON={home:['الرئيسية','M4 11l8-7 8 7v9h-5v-6H9v6H4z'],posts:['المنشورات','M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z'],studio:['استوديو','M12 5v14M5 12h14'],design:['التصميم','M12 3a9 9 0 1 0 0 18c2 0 2-2 1-3s0-3 2-3h3a3 3 0 0 0 3-3c0-5-4-9-9-9M8 9h.01M12 7h.01M16 9h.01M7 13h.01'],more:['المزيد','M4 7h10M18 7h2M4 17h2M10 17h10M16 5v4M8 15v4']};
+document.querySelector('nav div').innerHTML=Object.entries(ICON).map(([k,[n,d]])=>`<button data-t="${k}"><svg viewBox="0 0 24 24"><path d="${d}"/></svg>${n}</button>`).join('');
+let tt;const toast=(s,ms=3500)=>{const t=$('toast');t.textContent=s;t.hidden=false;(document.querySelector('dialog[open]')||document.body).append(t);clearTimeout(tt);if(ms)tt=setTimeout(()=>t.hidden=true,ms)};
+const count=n=>n==1?'قصة واحدة':n==2?'قصتان':n<11?`${n} قصص`:`${n} قصة`,clock=h=>h?`${h%12||12} ${h<12?'صباحاً':h==12?'ظهراً':'مساءً'}`:'12 منتصف الليل',days=n=>n==1?'يوم واحد':n==2?'يومان':n<11?`${n} أيام`:`${n} يوماً`;
+const planOf=id=>({hour:picks.hour,days:0,from:'',stamp:'',...picks.plans[id]}),ran=id=>{const r=state.runs?.[id],p=planOf(id);return r&&r[0]==p.stamp?r[1]:0},postedToday=id=>state.day==local().day&&!!state.posted?.includes(id);
+const plus=(d,n)=>{const x=new Date(d+'T12:00:00Z');x.setUTCDate(x.getUTCDate()+n);return x.toISOString().slice(0,10)},say=d=>{const t=local().day;return d==t?'اليوم':d==plus(t,1)?'غداً':d==plus(t,-1)?'أمس':new Date(d+'T12:00:00Z').toLocaleDateString('ar-IQ-u-nu-latn',{day:'numeric',month:'long',timeZone:'UTC'})};
+const next=id=>{const n=local(),p=planOf(id);let d=p.from>n.day?p.from:n.day;return postedToday(id)&&d==n.day?plus(d,1):d};
+const planText=id=>{const p=planOf(id),n=local(),a=next(id),left=p.days?Math.max(1,p.days-ran(id)):0;
+ return `${a==n.day&&n.hour>=p.hour?'القصة التالية خلال نصف ساعة تقريباً':`القصة التالية ${say(a)} الساعة ${clock(p.hour)}`}. ${!left?'يستمر حتى توقفه.':left==1?'وهي الأخيرة.':`باقي ${days(left)}، والأخيرة ${say(plus(a,left-1))}.`}`};
+const lookOf=id=>fix(picks.looks[id]||picks.look),img=p=>/^(blob|data):/.test(p)||DEMO?p:`https://raw.githubusercontent.com/${repo}/main/${p}`;
+const local=()=>{const f=new Intl.DateTimeFormat('en-CA',{timeZone:info.zone||'Asia/Baghdad',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',hourCycle:'h23'}).formatToParts(new Date),g=t=>f.find(p=>p.type==t).value;return{day:`${g('year')}-${g('month')}-${g('day')}`,hour:+g('hour')}};
+// ---------- GitHub ----------
+async function gh(path,o={}){let r;try{r=await fetch(`https://api.github.com/repos/${repo}/${path}`,{...o,cache:'no-store',headers:{Authorization:`Bearer ${key}`,Accept:'application/vnd.github+json'}})}catch(e){throw Error('لا يوجد اتصال بالإنترنت.')}
+ if(r.status==401)throw Error('مفتاح التطبيق غير صحيح أو انتهى.');if(r.status==403||r.status==404&&o.method)throw Error('مفتاح التطبيق لا يملك الصلاحية. فعّل Contents و Actions على Read and write.');return r}
+// In the Android app there is no page address to read the repository from, so the key finds it.
+async function findRepo(){let r;try{r=await fetch('https://api.github.com/user/repos?per_page=100&affiliation=owner&sort=pushed',{cache:'no-store',headers:{Authorization:`Bearer ${key}`}})}catch(e){throw Error('لا يوجد اتصال بالإنترنت.')}
+ if(!r.ok)throw Error('مفتاح التطبيق غير صحيح أو انتهى.');for(const x of await r.json()){repo=x.full_name;if((await gh('contents/picks.json')).ok&&(await gh('contents/state.json')).ok)return}repo=''}
+async function file(n){const r=await gh(`contents/${n}?ref=main`);if(!r.ok)return null;const j=await r.json();return{sha:j.sha,data:JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(j.content.replace(/\s/g,'')),c=>c.charCodeAt(0))))}}
+let line=Promise.resolve();
+const norm=p=>({hour:18,ids:[],now:[],...p,looks:p?.looks||{},plans:p?.plans||{}}),pack=d=>btoa(JSON.stringify(d,null,1).replace(/[\u007f-\uffff]/g,c=>'\\u'+c.charCodeAt(0).toString(16).padStart(4,'0')));
+function change(fn){const go=async()=>{if(!key)throw Error('اربط إنستغرام أولاً من الصفحة الرئيسية.');if(DEMO){fn(picks);return}
+  for(let i=0;i<5;i++){const f=await file('picks.json'),d=norm(f?.data);fn(d);
+   const r=await gh('contents/picks.json',{method:'PUT',body:JSON.stringify({message:'app',branch:'main',sha:f?.sha,content:pack(d)})});
+   if(r.ok){picks=d;return}if(r.status!=409&&r.status!=422)break;await new Promise(z=>setTimeout(z,500+Math.random()*500))}
+  throw Error('تعذر الحفظ. جرّب مرة ثانية.')};const p=line.then(go);line=p.catch(()=>{});return p}
+async function load(){if(DEMO){({posts,...info}=DEMO.posts);picks=norm(DEMO.picks);state=DEMO.state;return}
+ const[a,b,c]=await Promise.all(['posts.json','picks.json','state.json'].map(file));if(a)({posts,...info}=a.data);picks=norm(b?.data);state=c?.data||{}}
+async function robot(wait){busy=true;head();try{const t=Date.now()-15000;const r=await gh(`actions/workflows/${info.workflow||'main.yml'}/dispatches`,{method:'POST',body:'{"ref":"main"}'});if(!r.ok)throw Error('تعذر تشغيل الناشر.');
+  toast(wait,0);for(let i=0;i<100;i++){await new Promise(z=>setTimeout(z,5000));const j=await(await gh(`actions/workflows/${info.workflow||'main.yml'}/runs?event=workflow_dispatch&per_page=1`)).json(),run=j.workflow_runs?.[0];
+   if(run&&Date.parse(run.created_at)>=t&&run.status=='completed'){await load();return run.conclusion=='success'&&!state.error}}throw Error('تأخر الرد. سيكتمل وحده، افتح التطبيق بعد قليل.')}finally{busy=false;show()}}
+// ---------- live pictures: still designs are drawn once, moving ones play while they are on screen ----------
+const live=new Map,imgs={};let turn=0;
+async function paint(cv,p,look){if(!cv||!p?.photo)return;const my=cv.dataset.n=++turn;try{const[i]=await Promise.all([imgs[p.photo]??=loadImg(img(p.photo)),loadFont(look.font,'bold')]);if(cv.dataset.n!=my)return;requestAnimationFrame(()=>{if(cv.dataset.n!=my)return;if(cv.width!=540){cv.width=540;cv.height=960}const L=layers(i,p.price,look,.5);compose(cv,L,.02);L.l.motion!='none'&&!calm?live.set(cv,L):live.delete(cv)})}catch(e){delete imgs[p.photo]}}
+const em=$('em'),EC=em.getContext('2d'),sparks=DOTS.slice(0,46);let last=0;
+function tick(n){requestAnimationFrame(tick);if(n-last<33||document.hidden)return;last=n;for(const[cv,L]of live){if(!cv.isConnected){live.delete(cv);continue}const b=cv.getBoundingClientRect();if(b.width&&b.bottom>0&&b.top<innerHeight)compose(cv,L,n/1000%LOOP/LOOP)}
+ if(scrollY<220&&!calm){const w=em.clientWidth,h=em.clientHeight;if(em.width!=w){em.width=w;em.height=h}EC.clearRect(0,0,w,h);for(const d of sparks){const u=(n/9000*d.k+d.p)%1,X=d.x/W*w+Math.sin(TAU*u+d.a)*18;EC.globalAlpha=Math.min(1,u*5,(1-u)*3)*(.5+.4*Math.sin(n/130+d.a));EC.fillStyle=u<.5?'#ffd27a':'#ff7a3a';EC.beginPath();EC.arc(X,h*1.05-u*h*1.15,.7+d.s*1.5,0,7);EC.fill()}EC.globalAlpha=1}}
+requestAnimationFrame(tick);
+// ---------- keeping a story on the device ----------
+const send=(b64,name,mime,share)=>{if(DEMO&&!PHONE&&!APK)return toast('في التطبيق الحقيقي تُحفظ على جهازك');
+ if(PHONE){share?PHONE.share(b64,name,mime):PHONE.save(b64,name,mime);return}
+ const f=new File([Uint8Array.from(atob(b64),c=>c.charCodeAt(0))],name,{type:mime});if(share&&navigator.canShare?.({files:[f]}))return navigator.share({files:[f]}).catch(()=>{});
+ const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000);toast('حُفظت على جهازك')};
+window.onPhone=(ok,shared)=>toast(!ok?'تعذر الحفظ. اسمح للتطبيق بالوصول إلى الصور.':shared?'اختر «القصة» في إنستغرام':'حُفظت في الاستوديو');
+const stamp=()=>`story-${Date.now().toString(36)}`;
+async function still(p,look,share){const i=await loadImg(img(p.photo));await loadFont(look.font,'bold');const v=canvas(W,H);compose(v,layers(i,p.price,look),.02);send(shot(v,.94),stamp()+'.jpg','image/jpeg',share)}
+const TYPE=['video/mp4;codecs=avc1.42E01F','video/mp4;codecs=avc1.4D0028','video/mp4'].find(t=>window.MediaRecorder?.isTypeSupported(t));
+async function movie(p,look){const i=await loadImg(img(p.photo));await loadFont(look.font,'bold');const v=canvas(720,1280),L=layers(i,p.price,look,720/W);compose(v,L,0);const rec=new MediaRecorder(v.captureStream(30),{mimeType:TYPE,videoBitsPerSecond:7e6}),bits=[];rec.ondataavailable=e=>e.data.size&&bits.push(e.data);
+ await new Promise((ok,no)=>{rec.onstop=ok;rec.onerror=no;rec.start(500);const t0=performance.now(),step=()=>{const s=(performance.now()-t0)/1000;if(s>=LOOP)return rec.stop();compose(v,L,s/LOOP);requestAnimationFrame(step)};step()});
+ const b=new Uint8Array(await new Blob(bits).arrayBuffer());let s='';for(let k=0;k<b.length;k+=32768)s+=String.fromCharCode(...b.subarray(k,k+32768));send(btoa(s),stamp()+'.mp4','video/mp4',false)}
+const work=async(b,fn)=>{b.disabled=true;try{await fn()}catch(x){toast(x.message&&x.message!='image'?x.message:'تعذر فتح الصورة.',6000)}finally{b.disabled=false}};
+// ---------- screens ----------
+const mine=()=>posts.filter(p=>picks.ids.includes(p.id));
+function head(){const n=local(),d=mine(),left=d.filter(p=>next(p.id)==n.day),late=left.filter(p=>n.hour>=planOf(p.id).hour),done=d.filter(p=>postedToday(p.id)).length,soon=Math.min(...left.map(p=>planOf(p.id).hour)),all=done+left.length;
+ $('acc').textContent=info.account||'غير مربوط';$('sync').hidden=!key;$('sync').classList.toggle('on',busy);$('sync').disabled=busy;
+ $('stat').textContent=!key?'حوّل منشوراتك إلى قصص تخطف العين':picks.paused?'النشر متوقف مؤقتاً':!d.length?'اختر منشوراً ليبدأ النشر اليومي':late.length?`${count(late.length)} في الطريق، خلال نصف ساعة تقريباً`:left.length?`باقي اليوم ${count(left.length)}، والتالية الساعة ${clock(soon)}`:'لا قصص أخرى اليوم';
+ const c=2*Math.PI*40,k=Math.max(1,Math.min(all,24)),gap=k>1?5:0;$('segs').innerHTML=Array.from({length:k},(_,i)=>`<circle cx="44" cy="44" r="40" stroke="${i<done?'#ffc83d':'#ffffff55'}" stroke-dasharray="${c/k-gap-(k>1?3:0)} ${c}" stroke-dashoffset="${-i*c/k}" transform="rotate(-90 44 44)"/>`).join('');
+ $('err').hidden=!state.error;$('err').textContent=state.error||'';$('paused').hidden=!picks.paused}
+const row=(p,time,sub,cls,ic)=>`<button class="li ${cls||''}" data-id="${esc(p.id)}"><time>${time}</time><img alt="" loading="lazy" src="${esc(img(p.thumb))}"><span><b>${esc(p.title||p.price||'منشور')}</b><small>${esc(sub)}</small></span>${ic?svg(ic):''}</button>`;
+function home(){$('login').hidden=!!key;if(!key){$('hb').innerHTML='';return}
+ const n=local(),d=mine(),at=p=>next(p.id)+String(planOf(p.id).hour).padStart(2,'0'),line=[...d].sort((a,b)=>at(a)<at(b)?-1:1),up=line[0],today=[...d.filter(p=>postedToday(p.id)),...line.filter(p=>next(p.id)==n.day)];
+ $('hb').innerHTML=(up?`<button class="card next" data-id="${esc(up.id)}"><canvas class="v" id="hv"></canvas><span><h2>القصة القادمة</h2><span class="big" style="display:block">${next(up.id)==n.day&&n.hour>=planOf(up.id).hour?'الآن تقريباً':`${say(next(up.id))}<br>${clock(planOf(up.id).hour)}`}</span><b style="display:block">${esc(up.title)}</b>${esc(up.price||'بدون سعر')}</span></button>`:`<div class="card empty"><h2>لا توجد قصص مجدولة</h2><p>افتح أي منشور وفعّل «كرّره قصة كل يوم».</p><button class="b go" data-go="posts">اختر من منشوراتك</button></div>`)
+ +`<div class="nums"><div><b>${state.total||0}</b>قصة نزلت</div><div><b>${d.length}</b>تتكرر الآن</div><div><b>${posts.length}</b>منشور متوفر</div></div>`
+ +(today.length?`<div class="card"><h2>جدول اليوم</h2><div class="line">${today.map(p=>{const ok=postedToday(p.id);return row(p,clock(planOf(p.id).hour).replace('12 منتصف الليل','12 ليلاً'),`${p.price||'بدون سعر'}${planOf(p.id).days?'، باقي '+days(Math.max(1,planOf(p.id).days-ran(p.id))):''}`,ok?'done':'',ok?TICK:CLOCK)}).join('')}</div></div>`:'');
+ if(up)paint($('hv'),up,lookOf(up.id))}
+function grid(){const q=$('q').value.trim(),f={all:()=>1,on:p=>picks.ids.includes(p.id),off:p=>!picks.ids.includes(p.id),free:p=>!p.price}[filter],l=posts.filter(p=>f(p)&&(!q||(p.title+' '+p.price).includes(q)));
+ $('chips').innerHTML=[['all','الكل'],['on','تتكرر'],['off','غير مجدولة'],['free','بدون سعر']].map(([k,t])=>`<button data-f="${k}" aria-pressed="${filter==k}">${t}</button>`).join('')+`<button data-many aria-pressed="${!!many}">تحديد متعدد</button>`;
+ $('pg').innerHTML=l.length?`<div class="grid">${l.map(p=>{const on=picks.ids.includes(p.id),s=many?.has(p.id);return`<button class="p${on?' y':''}${s?' s':''}" data-id="${esc(p.id)}"${many?` aria-pressed="${s}"`:''}><img loading="lazy" alt="" src="${esc(img(p.thumb))}">${on||s?`<i>${svg(s||!many?TICK:CLOCK)}</i>`:''}<span>${esc(p.price||'بدون سعر')}</span><em>${on?`${clock(planOf(p.id).hour)}، ${planOf(p.id).days?'باقي '+days(Math.max(1,planOf(p.id).days-ran(p.id))):'دائماً'}`:esc(p.title||'غير مجدول')}</em></button>`}).join('')}</div>`:`<p class="card empty">${!key?'اربط إنستغرام من الصفحة الرئيسية لتظهر منشوراتك هنا. وتقدر الآن تصمم قصة من أي صورة في «استوديو».':posts.length?'لا يوجد منشور بهذا الوصف.':'لم تصل منشوراتك بعد. اضغط زر التحديث في الأعلى.'}</p>`;
+ $('bar').hidden=!many||tab!='posts';if(many){$('bs').textContent=many.size?`جدولة ${many.size}`:'اختر منشورات';$('bs').disabled=!many.size}}
+function show(){head();for(const t in ICON)$(t).hidden=t!=tab;document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.t==tab));$('bar').hidden=true;$('help').hidden=!(tab=='more'||tab=='home'&&!key);
+ if(tab=='home')home();if(tab=='posts')grid();if(tab=='more'){$('hour').value=picks.hour;$('pa').checked=!!picks.paused;$('setc').hidden=$('logc').hidden=!key;$('log').innerHTML=state.log?.length?state.log.map(e=>row({id:e.id,title:e.title,price:e.price,thumb:posts.find(p=>p.id==e.id)?.thumb||''},esc(e.at.slice(11,16)),`${say(e.at.slice(0,10))}${e.price?'، '+e.price:''}`)).join('').replaceAll('src=""',''):'<p>لم تنزل أي قصة بعد.</p>'}}
+// ---------- the design controls, shared by the three places that need them ----------
+let part='kit';const PARTS={kit:'أطقم جاهزة',shape:'الشكل',write:'الكتابة',back:'الخلفية',halo:'الهالة',move:'الحركة'},sw={};
+const swatch=k=>{if(!sw[k]){const v=canvas(152,116);v.getContext('2d').drawImage(texture(k,'#000000',.14),0,40,151,115,0,0,152,116);sw[k]=v.toDataURL()}return sw[k]};
+const kits={};async function kitShots(box,sample){if(!sample?.photo)return;const at=sample.photo+sample.price;for(const k in KITS){let u=kits[at+k];if(!u)try{const l=fix(KITS[k][1]),i=await(imgs[sample.photo]??=loadImg(img(sample.photo)));await loadFont(l.font,'bold');const v=canvas(168,299);compose(v,layers(i,sample.price||'السعـ.ر ( 50 )',l,.156),.02);u=kits[at+k]=v.toDataURL('image/jpeg',.85);await new Promise(requestAnimationFrame)}catch(e){return}const b=box.querySelector(`[data-kit="${k}"] b`);if(b)b.style.backgroundImage=`url(${u})`}}
+function options(box,look,cb,sample,priceSwitch){
+ const P=(k,v,b,n,c)=>`<button type="button" class="o${c?' c':''}" data-k="${k}" data-v="${v}" aria-pressed="${String(look[k])==String(v)}" aria-label="${n}"><b style="${b[0]}">${b[1]||''}</b>${c?'':n}</button>`;
+ const C=(k,list)=>`<div class="row">${list.map(h=>P(k,h,[`background:${h}`],h,1)).join('')}<label class="o c"><b style="background:conic-gradient(red,yellow,lime,cyan,blue,magenta,red)"><input type="color" data-k="${k}" value="${look[k]}" aria-label="لون آخر"></b></label></div>`;
+ const pl={gold:'background:linear-gradient(100deg,#c98f22,#ffe28a,#e0a93a)',silver:'background:linear-gradient(100deg,#8b939d,#fff,#b9c0c8)',dark:'background:#0b0b0d',black:'background:#17090d',white:'background:#fff',glass:'background:linear-gradient(135deg,#c78b95,#6b4650)',red:'background:#c81e35',none:''};
+ const R=(k,t,a,b)=>`<div><h3>${t}</h3><input type="range" data-k="${k}" min="${a}" max="${b}" step=".05" value="${look[k]}" aria-label="${t}"></div>`,G=(t,h)=>`<div><h3>${t}</h3><div class="row">${h}</div></div>`,T=(k,t,n,ph)=>`<label class="f">${t}<input data-k="${k}" maxlength="${n}" value="${esc(look[k])}" placeholder="${ph}"></label>`;
+ const shape={card:'<i style="width:26px;height:32px;background:#fff;border-radius:5px"></i>',frame:'<i style="width:26px;height:32px;background:#fff;border:4px solid #e0a93a"></i>',tilt:'<i style="width:26px;height:32px;background:#fff;border-radius:5px;transform:rotate(-9deg)"></i>',full:'<i style="width:76px;height:58px;background:linear-gradient(#fff,#555)"></i>'};
+ const body={kit:()=>`<div class="row">${Object.entries(KITS).map(([k,v])=>`<button type="button" class="o k" data-kit="${k}"><b></b>${v[0]}</button>`).join('')}</div>`,
+  shape:()=>G('شكل القصة',Object.entries(LAYOUTS).map(([k,n])=>P('layout',k,['',shape[k]],n)).join(''))+T('badge','شارة على الصورة',16,'نادر، عرض، جديد')+`<div><h3>لون الشارة</h3>${C('bcolor',['#e5203a','#ffc83d','#0b0b0d','#1f8f5a','#2a6fe0'])}</div>`+T('note','سطر تحت السعر',44,'للحجز راسلني خاص'),
+  write:()=>(priceSwitch?`<label class="sw"><span>اكتب السعر على القصة</span><input type="checkbox" data-k="text" ${look.text?'checked':''}></label>`:'')+(look.text?G('الخط',Object.entries(FONTS).map(([k,f])=>P('font',k,[`font-family:'${f[0]}';font-weight:${f[1]}`,'السعر'],f[2])).join(''))+`<div><h3>لون الكتابة</h3>${C('ink',['#2b0f17','#ffffff','#ffd23f','#ff5a5f','#5ff2ff','#5dff9b'])}</div>`+R('size','حجم الكتابة',.6,1.4)+G('لوحة السعر',Object.entries(PLATES).map(([k,p])=>P('plate',k,[pl[k],`<span style="color:${p[1]}">50</span>`],p[0])).join('')):'<p>السعر مخفي من القصة.</p>'),
+  back:()=>look.layout=='full'?'<p>في شكل «ملء الشاشة» الصورة نفسها هي الخلفية. غيّر الشكل لتختار خلفية.</p>':G('الخلفية',Object.entries(BACKS).map(([k,n])=>P('back',k,[k=='blur'?'background:linear-gradient(135deg,#7a4b57,#40303f)':k=='color'?`background:${look.tint}`:`background-image:url(${swatch(k)})`],n)).join(''))+(look.back=='color'?C('tint',['#7a1f2b','#101010','#ffffff','#0f4c5c','#5b2a86','#e07a1f']):''),
+  halo:()=>look.layout=='full'?'<p>الهالة تظهر في الأشكال الأخرى، لا في «ملء الشاشة».</p>':`<div><h3>لون الهالة</h3>${C('halo',['#ffffff','#ffc83d','#ff1f3d','#38a6ff','#3dff8f','#c04dff'])}</div>`+R('glow','قوة الهالة',0,1)+'<p>اسحب إلى اليمين تماماً لإزالتها.</p>',
+  move:()=>G('حركة القصة',Object.entries(MOTIONS).map(([k,n])=>P('motion',k,['',{none:'—',shine:'✦',fire:'●',storm:'ϟ',snow:'❄'}[k]],n)).join(''))+`<p>${look.motion=='none'?'تنزل القصة صورة.':'تنزل القصة فيديو مدته 6 ثوانٍ.'}</p>`}[part]();
+ const keep=[...box.querySelectorAll('.row')].map(r=>r.scrollLeft),save=box.querySelector('.save');
+ box.innerHTML=`<div class="chips">${Object.entries(PARTS).map(([k,n])=>`<button type="button" data-part="${k}" aria-pressed="${part==k}">${n}</button>`).join('')}</div>${body}`;if(save)box.append(save);
+ if(box.dataset.part==part)box.querySelectorAll('.row').forEach((r,i)=>r.scrollLeft=keep[i]||0);box.dataset.part=part;box.querySelector(`[data-part="${part}"]`).scrollIntoView({block:'nearest',inline:'center'});if(part=='kit')kitShots(box,sample);
+ const again=()=>options(box,look,cb,sample,priceSwitch);
+ box.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.part){part=b.dataset.part;again()}else if(b.dataset.kit){Object.assign(look,KITS[b.dataset.kit][1]);cb();toast('طقم '+KITS[b.dataset.kit][0],1500)}else if(b.dataset.k){look[b.dataset.k]=b.dataset.v;if(b.dataset.k=='plate')look.ink=PLATES[b.dataset.v][1];again();cb()}};
+ box.oninput=e=>{const t=e.target,k=t.dataset.k;if(!k)return;look[k]=t.type=='checkbox'?t.checked:t.type=='range'?+t.value:t.value;if(k=='text')again();cb()}}
+const saveBtn=(box,fn)=>{let b=box.querySelector('.save');if(!b){b=document.createElement('button');b.className='b go save';b.type='button';b.textContent='احفظ التصميم';box.append(b)}b.hidden=!dirty;b.onclick=fn};
+let PIC=null;const sampleOf=()=>{const p=posts.find(p=>p.price)||posts[0];if(p)return{photo:p.photo,price:p.price||'السعـ.ر ( 50 )'};
+ if(!PIC){const v=canvas(900,1100),c=v.getContext('2d');c.fillStyle=lin(c,0,0,900,1100,[0,'#ff8a3c'],[.5,'#c2264b'],[1,'#2a0d3d']);c.fillRect(0,0,900,1100);const r=rng(4);blobs(c,r,16,['#ffffff'],'22',60,220,0,1100);c.fillStyle='#fff';c.font='800 92px Alexandria';c.textAlign='center';c.direction='rtl';c.fillText('صورة حسابك',450,580);PIC=v.toDataURL('image/jpeg',.9)}return{photo:PIC,price:'السعـ.ر ( 50 )'}};
+function design(){draft=fix(picks.look||JSON.parse(store.get('story-look')||'{}'));dirty=false;const s=sampleOf();
+ const up=()=>{paint($('dv'),s,draft);saveBtn($('de'),e=>work(e.target,async()=>{const l={...draft};store.set('story-look',JSON.stringify(l));if(key)await change(d=>{d.look=l});dirty=false;saveBtn($('de'));toast(key?'حُفظ التصميم لكل القصص':'حُفظ التصميم على جهازك')}))};
+ options($('de'),draft,()=>{dirty=true;up()},s,1);up()}
+// ---------- studio: a story from any picture, with nothing to link ----------
+const mk={photo:null,price:'',look:null};function studio(){mk.look??=fix(picks.look||JSON.parse(store.get('story-look')||'{}'));const s=()=>mk.photo?{photo:mk.photo,price:mk.price}:{...sampleOf(),price:mk.price||'السعـ.ر ( 50 )'},up=()=>paint($('cv'),s(),mk.look);
+ $('cp').oninput=()=>{const v=$('cp').value.trim();mk.price=/^[\d٠-٩.,]+$/.test(v)?`السعـ.ر ( ${v} )`:v;up()};options($('ce'),mk.look,()=>{up();$('cm').hidden=!TYPE},s(),1);$('cm').hidden=!TYPE;up();
+ $('cf').onchange=()=>{const f=$('cf').files[0];if(!f)return;if(mk.photo)URL.revokeObjectURL(mk.photo);mk.photo=URL.createObjectURL(f);$('cn').textContent='غيّر الصورة';up();options($('ce'),mk.look,up,s(),1)};
+ const need=fn=>e=>{if(!mk.photo)return toast('اختر صورة أولاً.');work(e.currentTarget,()=>fn({photo:mk.photo,price:mk.price},mk.look))};
+ $('cs').onclick=need((p,l)=>still(p,l,true));$('cd').onclick=need((p,l)=>still(p,l,false));$('cm').onclick=need(async(p,l)=>{if(l.motion=='none')return toast('اختر حركة أولاً من «الحركة».');toast('جارٍ التسجيل، 6 ثوانٍ تقريباً. ابقَ في هذه الصفحة.',0);await movie(p,l)})}
+// ---------- one post ----------
+function open(id){cur=posts.find(p=>p.id==id);if(!cur)return;own=lookOf(id);dirty=false;
+ $('st').textContent=cur.title||cur.price||'منشور';$('sl').href=/^https:/.test(cur.link)?cur.link:'https://www.instagram.com/';$('sp').textContent=cur.price||'لم أجد سعراً في وصف هذا المنشور';
+ $('own').checked=!!picks.looks[id];$('tx').checked=own.text;$('tx').disabled=!cur.price;$('go').disabled=busy;
+ const keep=async()=>{const l={...own};await change(d=>{d.looks[id]=l});dirty=false;up()};
+ const up=()=>{paint($('sv'),cur,own);if($('own').checked)saveBtn($('se'),e=>work(e.target,async()=>{await keep();toast('حُفظ تصميم هذا المنشور')}))};
+ const ed=()=>{$('se').innerHTML='';$('pv').style.position=$('own').checked?'':'static';if($('own').checked)options($('se'),own,()=>{dirty=true;up()},cur);up()};
+ $('tx').onchange=async()=>{own.text=$('tx').checked;$('own').checked=true;ed();try{await keep()}catch(x){toast(x.message)}};
+ $('own').onchange=async()=>{const on=$('own').checked;if(!on)own=fix(picks.look);$('tx').checked=own.text;ed();try{if(on)await keep();else await change(d=>{delete d.looks[id]})}catch(x){toast(x.message)}};
+ const plan=()=>{const on=picks.ids.includes(id),p=planOf(id);$('on').checked=on;$('when').hidden=$('ps').hidden=!on;$('ph').value=p.hour;$('pd').value=p.days;if(on)$('ps').textContent=planText(id)};plan();
+ const set=async(o,msg)=>{try{await change(d=>schedule(d,id,o));toast(msg)}catch(x){toast(x.message)}plan();show()};
+ $('on').onchange=async()=>{if($('on').checked)return set({hour:picks.hour,days:7},'سيتكرر كل يوم. اختر الساعة وعدد الأيام.');try{await change(d=>{d.ids=d.ids.filter(i=>i!=id);delete d.plans[id]});toast('توقف التكرار')}catch(x){toast(x.message)}plan();show()};
+ $('ph').onchange=()=>set({hour:+$('ph').value},'حُفظت الساعة');$('pd').onchange=()=>set({days:+$('pd').value},'حُفظ عدد الأيام');
+ $('ss').onclick=e=>work(e.currentTarget,()=>own.motion!='none'&&TYPE?(toast('جارٍ التسجيل، 6 ثوانٍ تقريباً.',0),movie(cur,own)):still(cur,own));
+ $('go').onclick=async()=>{$('go').disabled=true;try{if($('own').checked&&dirty)await keep();if(DEMO){toast('في النسخة الحقيقية تنزل القصة في حسابك خلال دقيقتين تقريباً');return}
+   await change(d=>{if(!d.now.includes(id))d.now.push(id)});toast(await robot('جارٍ تحويله إلى قصة. يأخذ دقيقتين أو ثلاثاً.')?'نزلت القصة في حسابك':'لم تنزل القصة. السبب في أعلى التطبيق.',6000)}catch(x){toast(x.message,6000)}finally{$('go').disabled=busy}};
+ ed();$('sheet').showModal();$('sheet').scrollTop=0}
+/** The first day is today, unless the chosen hour already went by. A new number of days starts counting again. */
+function schedule(d,id,o){const old={hour:d.hour,days:0,from:'',stamp:'',...d.plans[id]},n=local(),p={...old,...o};p.from=p.hour>=n.hour||postedToday(id)?n.day:plus(n.day,1);if(!old.stamp||'days'in o)p.stamp=String(Date.now());if(!d.ids.includes(id))d.ids.push(id);d.plans[id]=p}
+// ---------- many posts at once ----------
+const spread=()=>{const h=+$('bh').value,g=+$('bg').value;return[...many].map((id,i)=>[id,Math.min(23,h+i*g)])};
+function bulk(){const n=many.size;$('bt').textContent=n==1?'منشور واحد':n==2?'منشوران':n<11?`${n} منشورات`:`${n} منشوراً`;const p=()=>{const s=spread(),end=s.at(-1)[1],full=+$('bh').value+(n-1)*+$('bg').value>23;$('bp').textContent=n==1?`تنزل كل يوم الساعة ${clock(end)}.`:full?`الوقت لا يكفي في يوم واحد، فتنزل آخر القصص معاً الساعة ${clock(23)}. اختر ساعة أبكر أو فاصلاً أقصر.`:`من ${clock(s[0][1])} إلى ${clock(end)} كل يوم.`};$('bh').onchange=$('bg').onchange=p;$('bh').value=Math.min(picks.hour,12);$('bd').value=7;p();$('bulk').showModal()}
+const doneMany=async(b,fn,msg)=>work(b,async()=>{await change(fn);many=null;$('bulk').close();show();toast(msg)});
+$('ba').onclick=e=>{const s=spread(),days=+$('bd').value;doneMany(e.currentTarget,d=>s.forEach(([id,hour])=>schedule(d,id,{hour,days})),'حُفظ الجدول')};
+$('bo').onclick=e=>{const s=new Set(many);doneMany(e.currentTarget,d=>{d.ids=d.ids.filter(i=>!s.has(i));s.forEach(i=>delete d.plans[i])},'توقف تكرارها')};
+$('bs').onclick=bulk;$('bx').onclick=()=>{many=null;grid()};
+// ---------- wiring ----------
+const go=t=>{if(many&&t!='posts')many=null;tab=t;show();if(t=='design')design();if(t=='studio')studio();scrollTo(0,0)};
+if(APK){$('try').hidden=!!DEMO;$('try').onclick=()=>location.replace('demo.html');if(DEMO)$('out').textContent='اخرج من التجربة'}
+window.appBack=()=>{const d=document.querySelector('dialog[open]');if(d)d.close();else if(many){many=null;grid()}else if(tab!='home')go('home');else if(DEMO&&APK)location.replace('index.html');else return false;return true};
+document.querySelectorAll('dialog').forEach(d=>{d.onclick=e=>{if(e.target==d||e.target.closest('.x'))d.close()};d.onclose=()=>{document.body.append($('toast'));show()}});
+document.querySelector('main').addEventListener('click',e=>{const g=e.target.closest('[data-go]'),b=e.target.closest('[data-id]'),f=e.target.closest('[data-f]');if(g)return go(g.dataset.go);if(f){filter=f.dataset.f;return grid()}if(e.target.closest('[data-many]')){many=many?null:new Set;return grid()}if(!b)return;if(many&&tab=='posts'){many.has(b.dataset.id)?many.delete(b.dataset.id):many.add(b.dataset.id);return grid()}open(b.dataset.id)});
+$('q').oninput=grid;$('ring').onclick=()=>go('home');
+document.querySelector('nav').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.t)};
+$('sync').onclick=async()=>{if(DEMO)return toast('في النسخة الحقيقية يجلب أحدث منشوراتك');try{toast(await robot('جارٍ قراءة منشوراتك من إنستغرام')?'تم التحديث':'لم يكتمل التحديث. السبب في أعلى التطبيق.')}catch(x){toast(x.message,6000)}};
+const hours=[...Array(24).keys()].map(h=>`<option value="${h}">${clock(h)}</option>`).join(''),lens=[...Array(30).keys()].map(d=>d+1).concat(45,60,90,0).map(d=>`<option value="${d}">${d?days(d):'دائماً'}</option>`).join('');
+$('hour').innerHTML=$('ph').innerHTML=$('bh').innerHTML=hours;$('pd').innerHTML=$('bd').innerHTML=lens;
+$('hour').onchange=async()=>{const h=+$('hour').value;try{await change(d=>{d.hour=h});head();toast('حُفظت الساعة')}catch(x){$('hour').value=picks.hour;toast(x.message)}};
+$('pa').onchange=async()=>{const on=$('pa').checked;try{await change(d=>{d.paused=on});toast(on?'توقف النشر':'رجع النشر');head()}catch(x){$('pa').checked=!on;toast(x.message)}};
+$('out').onclick=()=>{if(DEMO&&APK)return location.replace('index.html');if(DEMO)return toast('هذه نسخة تجربة');store.set('story-key',null);key=null;posts=[];info={};state={};picks=norm();go('home')};
+$('login').onsubmit=async e=>{e.preventDefault();key=$('key').value.trim();if(!key)return;const b=document.querySelector('#login .go');b.disabled=true;try{if(APK)await findRepo();if(!repo||!(await gh('contents/picks.json')).ok)throw Error('لم أجد بيانات التطبيق. تأكد أن الكود اشتغل مرة في Actions، وأن المفتاح لهذا المستودع.');await load();store.set('story-key',key);store.set('story-repo',repo);$('key').value='';show()}catch(x){key=null;toast(x.message,7000)}finally{b.disabled=false}};
+show();if(key)load().then(show).catch(x=>toast(x.message,7000));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&key&&!busy&&!DEMO&&!document.querySelector('dialog[open]')&&!['design','studio'].includes(tab))load().then(show).catch(()=>{})});
+}
+</script></body></html>
