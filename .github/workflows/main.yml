@@ -91,13 +91,19 @@ jobs:
               r"((?:" + word("ال") + JUNK + r")?" + word("سعر") + r")(\W{0,10}?)([(\[]?\s*[\d٠-٩][\d٠-٩.,٫٬]*)"
               r"((?:\s*[)\]])?(?:\s*(?:ألف|الف|آلاف|الاف|مليون|دينار|عراقي|دولار|د\.ع|ريال|درهم|\$|€|USD|IQD)(?![\w]))*(?:\s*\$)?(?:\s*[)\]])?)")
 
+          # The short way of writing a price, as in "بـ10", but not a count such as "ب 9 اكس".
+          SHORT = re.compile(r"(?<![\u0621-\u064a\u0640/.])ب\u0640*\s*[\d٠-٩]+(?:[.,٫][\d٠-٩]+)?(?![\d٠-٩.,٫])"
+                             r"(?:\s*(?:ألف|الف|دينار|دولار|\$))?(?!\s*[أا]?(?:كس|ماكس|بطل|شخصي|لون|نجم))")
+          # A caption that opens with "sold": the account is gone.
+          SOLD = re.compile(r"\s*(?:❌\s*){2,}|\s*(?:" + "|".join(word(w) for w in ("انباع", "انباغ", "مباع", "تم البيع")) + r")(?![\u0621-\u064a])")
+
 
           def is_gone(caption):
-              return bool(GONE.search(caption))
+              return bool(GONE.search(caption) or SOLD.match(caption))
 
 
           def price_of(caption):
-              m = PRICE.search(caption)
+              m = PRICE.search(caption) or SHORT.search(caption)
               return " ".join(m.group(0).split()) if m else ""
 
 
