@@ -2,7 +2,22 @@
  "hour": 18,
  "ids": [],
  "now": [],
- "look": {},
+ "look": {
+  "layout": "card",
+  "text": true,
+  "font": "bold",
+  "ink": "#ffffff",
+  "size": 0.95,
+  "plate": "dark",
+  "back": "blur",
+  "tint": "#7a1f2b",
+  "halo": "#ffffff",
+  "glow": 0.35,
+  "badge": "",
+  "bcolor": "#e5203a",
+  "note": "",
+  "motion": "none"
+ },
  "looks": {},
  "plans": {}
 }
