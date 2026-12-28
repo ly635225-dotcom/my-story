@@ -72,7 +72,7 @@
   },
   "18080307842741431": {
    "layout": "card",
-   "text": true,
+   "text": false,
    "font": "bold",
    "ink": "#ffffff",
    "size": 0.95,
