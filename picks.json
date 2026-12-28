@@ -32,7 +32,24 @@
   "note": "",
   "motion": "none"
  },
- "looks": {},
+ "looks": {
+  "17918271240553868": {
+   "layout": "card",
+   "text": true,
+   "font": "bold",
+   "ink": "#ffffff",
+   "size": 0.95,
+   "plate": "dark",
+   "back": "blur",
+   "tint": "#7a1f2b",
+   "halo": "#ffffff",
+   "glow": 0.35,
+   "badge": "",
+   "bcolor": "#e5203a",
+   "note": "",
+   "motion": "none"
+  }
+ },
  "plans": {
   "18106501586536179": {
    "hour": 18,
