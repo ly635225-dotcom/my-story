@@ -69,6 +69,22 @@
    "bcolor": "#e5203a",
    "note": "",
    "motion": "none"
+  },
+  "18080307842741431": {
+   "layout": "card",
+   "text": false,
+   "font": "bold",
+   "ink": "#ffffff",
+   "size": 0.95,
+   "plate": "dark",
+   "back": "blur",
+   "tint": "#7a1f2b",
+   "halo": "#ffffff",
+   "glow": 0.35,
+   "badge": "",
+   "bcolor": "#e5203a",
+   "note": "",
+   "motion": "none"
   }
  },
  "plans": {
